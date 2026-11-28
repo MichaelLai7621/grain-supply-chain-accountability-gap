@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the paper using the reference below."
+title: "Who Proves What When AI Decides? The Accountability Gap in Global Grain Supply Chain Decisions"
+url: https://github.com/crabsatellite/grain-supply-chain-accountability-gap
+authors:
+  - family-names: Li
+    given-names: Lin
+  - family-names: Li
+    given-names: Alex Chengyu
+identifiers:
+  - type: doi
+    value: 10.2139/ssrn.6390279
+    description: SSRN working paper
+  - type: doi
+    value: 10.5281/zenodo.18982055
+    description: Zenodo archive, all versions
+preferred-citation:
+  type: article
+  title: "Who Proves What When AI Decides? The Accountability Gap in Global Grain Supply Chain Decisions"
+  authors:
+    - family-names: Li
+      given-names: Lin
+    - family-names: Li
+      given-names: Alex Chengyu
+  year: 2026
+  doi: 10.2139/ssrn.6390279
+  url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6390279

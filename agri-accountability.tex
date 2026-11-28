@@ -1,0 +1,462 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fontspec,xeCJK}
+\setmainfont{TeX Gyre Termes}
+\IfFontExistsTF{SimSun}{
+  \setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+  \setCJKmonofont{SimSun}
+}{
+  \setCJKmainfont[BoldFont=FandolSong-Bold,ItalicFont=FandolKai-Regular]{FandolSong-Regular}
+  \setCJKmonofont{FandolFang-Regular}
+}
+\usepackage{microtype,amsmath,amssymb,textcomp,booktabs,longtable,array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage{fancyhdr,needspace}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Who Proves What When AI Decides?}
+\fancyhead[R]{\small Li \& Li}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{0.25em}
+\setlength{\emergencystretch}{2em}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\hypersetup{pdftitle={Who Proves What When AI Decides? The Accountability Gap in Global Grain Supply Chain Decisions},pdfauthor={Lin Li and Alex Chengyu Li}}
+
+
+\title{Who Proves What When AI Decides?\\[5pt]\large The Accountability Gap in Global Grain Supply Chain Decisions}
+
+\author{Lin Li (李林)\\\small Independent Researcher\\\small li.lin.academic@gmail.com\and Alex Chengyu Li (李成宇)\\\small Independent Researcher (AI Systems \& Governance)}
+
+\date{March 2026}
+
+\newcommand{\authorityclaim}[2]{#2}
+\begin{document}
+
+\maketitle\thispagestyle{plain}
+
+\begin{center}\small Research cutoff: February 2026. First public manuscript: March 2026. This edition retains that research timeline; editorial revision: 29 October 2026.\end{center}
+
+\begin{abstract}
+
+AI-assisted procurement, counterparty selection, pricing, and logistics raise a basic question for global grain supply chains: can an enterprise reconstruct who decided what, when, and on what information? This paper distinguishes product provenance from decision provenance and develops a four-layer accountability-void framework covering definition, regulation, enforcement, and precedent. The analysis examines the EU, the United States, China, Brazil, Singapore, Japan, and the WTO/FAO institutional setting, alongside five hypothetical risk scenarios. In the public records reviewed through February 2026, it identifies zero directly matching enforcement actions and judicial or arbitral decisions addressing the allocation of responsibility between AI recommendations and human approval in grain procurement and trading. Existing legal duties provide important points of entry, while the connection between those duties and decision-level evidence remains the central institutional problem. The paper explains how nominal human oversight and fragmented records complicate that connection, and sets out a research agenda for evidence that links data, model output, human review, compliance screening, and execution.
+
+\end{abstract}
+
+\noindent\small\textbf{Author disclosure.} Lin Li is employed by Archer Daniels Midland Company (ADM), and Alex Chengyu Li is employed by Accenture as an AI architect; both employment relationships are disclosed here for transparency. The authors write in their personal capacities; the views expressed do not represent ADM or Accenture. Company descriptions draw on publicly available sources.\normalsize
+
+\par\noindent\textbf{Keywords:} AI accountability; supply chain governance; grain trade; algorithmic decision-making; regulatory gap; human-in-the-loop; decision provenance
+
+\par\noindent\textbf{JEL:} K20, L66, O33, Q17, Q18
+
+\par\noindent\small\url{https://doi.org/10.5281/zenodo.18982055}\normalsize
+
+\clearpage
+
+\section{Introduction}\label{part:3}
+
+Consider a hypothetical Tuesday morning in 2025. An AI system within a major grain trading house recommends purchasing 200,000 metric tons of soybeans from exporting Country A for delivery to importing Country B. Its inputs include satellite imagery of crop maturity in Country A's growing regions, regional weather forecasts, benchmark soybean futures prices, vessel-tracking data from an export port, and counterparty credit information. A senior trader receives the recommendation alongside eleven other pending decisions and approves it in under three minutes. Brokers in Country A receive the confirmation, and contractual commitments begin to crystallize across jurisdictions.
+
+Six weeks later in this constructed scenario, a change in Country A's export tax policy, a bottleneck at another export port, and an adverse exchange-rate movement generate a loss of approximately \$47 million. The board, regulators, and counterparties ask for an account of the decision. The relevant questions concern the data available at the time, the model and recommendation, the alternatives presented, the human review, and the compliance screening. The scenario isolates the evidentiary problem: an enterprise may retain records of the resulting purchase while lacking a connected record of how that purchase was authorized.
+
+The transaction and loss are hypothetical. Their technological components draw on reported industry activity and procurement research \cite{ref3,ref4,ref8}. They provide an analytical setting for examining decision evidence.
+
+\subsection{The Concentration of AI-Augmented Decision-Making in Global Grain Trade}\label{part:7}
+
+The ABCD traders, Archer Daniels Midland (ADM), Bunge, Cargill, and Louis Dreyfus Company (LDC), have long occupied prominent positions in global grain trade. Historical estimates of their combined share often range from 70 to 90 percent, although the European Parliament's 2024 study cautions against treating those figures as a current, uniformly measured market share \cite{ref1}. COFCO's growth and changes in corporate ownership make the definition of both market and firm boundary consequential. Bunge completed its combination with Viterra in July 2025 \cite{ref62}. Concentration matters here because procurement decisions by a limited number of major firms can affect pricing, logistics, and counterparty networks across countries \cite{ref2}.
+
+Public sources describe several forms of industry digitization. Cargill has reported satellite-based monitoring and generative-AI pilots \cite{ref3}; LDC's integrated reporting describes its digital transformation \cite{ref4}. ADM, Bunge, Cargill, and LDC announced a joint initiative to explore technologies for modernizing agricultural trade operations \cite{ref5}, while ADM's corporate reporting provides a further source on its operations \cite{ref6}. COFCO International also joined the trade-modernization initiative \cite{ref7}. These disclosures establish an industry setting in which analytical systems and transaction infrastructure are changing; their particular capabilities must be read at the scope stated in each source.
+
+The distinction between forecasting and prescribing procurement actions is especially relevant. Rettinger, Minner, and Birzl study explainable deep-learning approaches to commodity procurement that connect model prescriptions to purchasing decisions \cite{ref8}. Once a system supplies a proposed action, the evidence question extends from how the model produced its output to how a person assessed and authorized that action. This paper examines that organizational transition alongside the public industry setting \cite{ref3,ref4,ref5,ref6,ref7}.
+
+\subsection{The Question This Paper Asks}\label{part:12}
+
+Research and practice often assess procurement AI by forecast accuracy, operational reliability, or economic performance. This paper examines the accompanying accountability question: the record through which a consequential decision can later be explained, challenged, and assessed.
+
+The question this paper asks is structural and prior: \textbf{Can the enterprise prove who decided what, when, and on the basis of what information?}
+
+Decision accountability arises in board reviews, regulatory inquiries, counterparty arbitration, and civil proceedings. Decision memoranda, committee minutes, compliance sign-offs, and testimony can connect human judgments to organizational authority. Research on automated administrative decision-making illustrates the significance of retaining an intelligible basis for institutional decisions \cite{ref9}. When AI generates recommendations, filters information, or ranks alternatives, the enterprise must also connect those computational events to the people and procedures authorizing the transaction.
+
+\subsection{A Gap at the Intersection of Three Fields}\label{part:16}
+
+Three research streams supply relevant but differently situated tools: explainable AI in supply chain management \cite{ref10}, blockchain-enabled traceability \cite{ref17}, and algorithmic auditing \cite{ref12}. The grain-trade question requires their insights to be connected across a specific sequence: data ingestion, recommendation, human review, compliance screening, and execution. Section 2.2 examines the contribution of each stream to that sequence.
+
+\subsection{The Evidentiary Vacuum}\label{part:18}
+
+The original review covered the United States, the European Union, China, Brazil, Singapore, Japan, and the WTO/FAO institutional setting. Within its February 2026 public-record cutoff, it identified zero directly matching regulatory actions and zero judicial or arbitral decisions addressing AI decision accountability in commodity procurement or trading. The cited CFTC enforcement summary, arbitration guidance, and WTO reporting describe parts of the institutional context \cite{ref13,ref14,ref15}; the zero-result finding is the result of the paper's bounded review, with the scope and public-availability qualifications set out in Section 5.1.
+
+The resulting research problem is how existing responsibilities become answerable through decision-level evidence in this setting. A historical absence of directly matching public decisions leaves that evidentiary question open for institutional design and future adjudication.
+
+\subsection{Contribution and Structure}\label{part:21}
+
+The paper's contribution is a diagnostic framework for AI-assisted grain-trade decisions. The four-layer accountability void organizes the problem into definition, regulation, enforcement, and precedent. It brings the product/decision-provenance distinction into the grain-trade setting, examines five risk scenarios, and identifies the evidence requirements that connect enterprise conduct to a forum capable of assessing responsibility. Section 6 develops these requirements as a research agenda for technical and institutional work.
+
+Section 2 develops the structural analysis. Section 3 examines the institutional landscape at the original research cutoff. Section 4 constructs five hypothetical risk scenarios. Section 5 organizes the review findings through the four-layer framework. Section 6 considers the contribution and scope of existing approaches, and Section 7 develops the implications and research agenda.
+
+\section{The Accountability Gap: A Structural Analysis}\label{part:25}
+
+The accountability gap has conceptual, regulatory, enforcement, and precedential dimensions. Each concerns a different link between a consequential decision and an institution capable of assessing responsibility. The analysis asks how those links fit together when AI recommendations pass through human approval into cross-border grain transactions.
+
+\subsection{From Product Traceability to Decision Traceability}\label{part:27}
+
+The dominant accountability paradigm in agricultural supply chains is \emph{product traceability}: a record of a physical commodity's origin, transformation, movement, and quality attributes \cite{ref16}. Research on blockchain in agriculture and food supply chains examines the technologies and projects supporting such records \cite{ref11}. IBM's description of Food Trust illustrates how information about products and supply-chain events can be shared for traceability \cite{ref17}.
+
+The procurement decision introduces a second object of inquiry. A record of the soybean's movement from an exporting country's growing region to an importing country's port may leave unanswered how an opportunity was identified, which recommendation reached the trader, what compliance screening occurred, and who authorized execution. The distinction is between the provenance of the product and the provenance of the decision that directed its acquisition.
+
+\begin{quote}Definition 1 (Product Provenance) The traceable record of a physical commodity’s origin, transformation, transport, and quality attributes through a supply chain.\end{quote}
+
+\begin{quote}Definition 2 (Decision Provenance) The traceable record of the computational, informational, and documented human-review processes by which a supply chain decision (including AI recommendation, compliance screening, and execution authorization) was made.\end{quote}
+
+The distinction matters. Product provenance answers the question: \emph{What happened to this commodity?} Decision provenance answers a different question: \emph{Why was this commodity acquired, by whom, on what basis, and through what process?} When a \$47 million loss materializes, or when a regulatory inquiry examines potential market manipulation, it is the second question that matters.
+
+\subsection{Three Research Streams and Their Integration}\label{part:33}
+
+The relevant expertise is distributed across communities with different principal objects of analysis. Their contributions help specify what a decision-provenance account needs to connect.
+
+\textbf{Explainable AI in supply chain management.} Work on explanation addresses the interpretability of forecasts and decision-support outputs \cite{ref18,ref19}. In a procurement setting, an explanation can identify how a yield anomaly or price pattern influenced a recommendation. Evidence about who saw that explanation, what alternatives were available, and how the recommendation was approved requires an accompanying record of the organizational process.
+
+\textbf{Blockchain and event provenance.} Blockchain traceability illustrates ways to retain time-ordered records across parties. The literature already includes a proposal explicitly concerned with recording AI decisions in IoT \cite{ref20}. The distinctive grain-trade requirement is to connect relevant computational records with human review, compliance checks, and the authority to execute a particular transaction. The useful comparison is therefore the scope of the recorded decision chain and its institutional use.
+
+\textbf{Algorithmic accountability.} Work on responsibility in AI supply chains and internal algorithmic auditing supplies an organizational perspective \cite{ref21,ref12}. Existing governance instruments also provide important reference points \cite{ref22,ref23,ref24}. Grain transactions add corporate counterparties, interdependent markets, and cross-border allocation of responsibility to this discussion. The research task is to specify the evidence through which these relationships can be examined.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{center}\small
+\fbox{\parbox{0.87\linewidth}{\centering Explainable AI: model outputs\\[3pt]Provenance: event records\\[3pt]Accountability: organizational responsibility}}
+\\[5pt]$\downarrow$\\[5pt]
+\fbox{\parbox{0.87\linewidth}{\centering Grain decision chain: data, recommendation, review, compliance, execution}}
+\end{center}
+\end{minipage}
+
+\par\medskip\noindent\textbf{Figure 1: Three research streams contributing to the grain-trade decision-provenance problem.}
+
+\subsection{The “Nominal HITL” Problem}\label{part:40}
+
+Human-in-the-loop (HITL) oversight is a recurring element of AI governance. \authorityclaim{EU-HUMAN}{The EU AI Act establishes human oversight as a mandatory requirement for high-risk AI systems \cite{ref22}}. \authorityclaim{NIST-HUMAN}{The NIST AI Risk Management Framework includes processes for defining and assessing human oversight \cite{ref25}}. This paper asks how the exercise of that oversight becomes visible in a transaction record.
+
+Research on human use of advice shows why the conditions of review matter. In three public-sector experiments, Alon-Barkat and Busuioc found no greater adherence to algorithmic advice than to equivalent human-expert advice. Selective adherence to advice aligned with group stereotypes appeared in their second study but not their third, which involved civil servants \cite{ref50}. For grain procurement, the empirical question is how review time, available information, and organizational incentives shape the use of recommendations.
+
+\textbf{The Nominal HITL Problem:} The gap between the formal designation of human oversight and the operational reality of human approval. The human is nominally in the loop: a human being does press a button, does enter a confirmation. But the substantive conditions for genuine human oversight (independent analysis, access to counterfactual scenarios, sufficient time for deliberation, capacity to challenge the AI’s recommendation on its merits) may be absent or severely attenuated.
+
+The grain-trade question is how substantive oversight can be recognized from the transaction record. Relevant evidence includes the information made available, the opportunity to challenge the recommendation, the review actually performed, and the authority exercised. The time taken to approve a recommendation is one contextual fact to assess together with the other conditions of review.
+
+\subsection{The Four-Layer Accountability Void}\label{part:45}
+
+The \emph{four-layer accountability void} concerns domain-specific arrangements connecting AI-assisted grain decisions to responsibility. Its layers are: (1) definition, including the allocation of liability and the distinction between herding and collusion \cite{ref26,ref37,ref53}; (2) regulation, including the duties and recording requirements applicable to the actor and transaction \cite{ref22,ref24,ref29}; (3) enforcement, including the original review's directly matching public actions \cite{ref13}; and (4) precedent, including directly matching judicial and arbitral treatment \cite{ref14,ref15}. General legal duties remain part of this account. The term `void' identifies the missing domain-specific articulation across these layers, as distinguished from the existence of ordinary causes of action.
+
+The four layers can reinforce one another. Clearer concepts can guide recording duties; records can support enforcement; and reasoned decisions can clarify the treatment of later transactions. The framework organizes these connections without requiring an institution to wait for a new AI-specific statute before applying existing law.
+
+\subsection{Anticipated Objections}\label{part:48}
+
+Four principal objections may be raised against the characterization of a “structural accountability void.”
+
+\textbf{Existing law may be adequate.} Contract, tort, fiduciary, competition, and market-conduct duties provide routes for assessing enterprise conduct. \authorityclaim{CFTC-EXISTING}{The CFTC's December 2024 advisory expressly connects AI use to existing obligations \cite{ref29}}. This objection sharpens the paper's focus: accountability also requires an account of what occurred and a forum able to assess it \cite{ref49}. The key issue is the evidentiary connection between an applicable duty, a particular decision, and the actors responsible for it.
+
+\textbf{Market incentives may encourage voluntary adoption.} Insurance, litigation exposure, and shareholder scrutiny can support investment in better records; investor attention to AI oversight is already visible in the cited material \cite{ref44}. Competitive confidentiality and the allocation of recordkeeping costs may nevertheless complicate shared arrangements. Whether these incentives produce adequate decision evidence is an empirical question for the sector.
+
+\textbf{The problem extends beyond grain.} Energy, metals, and other B2B markets may exhibit related structures. Grain is a consequential setting because procurement connects concentrated trading networks, cross-border regulation, and food-security outcomes. These features justify a focused case for analysis; comparisons with other sectors can test how far the framework travels.
+
+\textbf{Humans retain responsibility for their tools.} Formal responsibility can remain with human and corporate actors while the quality of oversight varies. Research on human use of advice distinguishes automation bias from context-dependent selective adherence \cite{ref50}. Accountability scholarship supplies a broader organizational setting \cite{ref51}. The nominal-HITL question concerns the evidence of how retained authority was exercised in a particular decision.
+
+\section{Regulatory Landscape: A Multi-Jurisdictional Analysis}\label{part:55}
+
+This section examines the regulatory materials used in the original February 2026 analysis. The comparison distinguishes existing duties from the domain-specific decision-evidence arrangements at issue. Six jurisdictions are considered alongside the WTO/FAO institutional setting; the latter is treated as an international regime.
+
+\subsection{European Union: The AI Act and the CSDDD}\label{part:57}
+
+\authorityclaim{EU-SCHEME}{\textbf{The AI Act (Regulation (EU) 2024/1689).} The AI Act adopts a risk-based classification system that categorizes AI applications as presenting unacceptable, high, limited, or minimal risk \cite{ref22}. High-risk systems are subject to the most exacting requirements: conformity assessments, human oversight obligations, transparency mandates, and technical documentation. Article 6 and Annex III enumerate the domains in which AI systems are presumptively high-risk, including critical infrastructure, employment, creditworthiness assessment, and law enforcement.}
+
+\authorityclaim{EU-CLASSIFICATION}{High-risk classification under Article 6 and the annexes depends on the system's function and legal context \cite{ref22}. Commodity purchasing is not expressly listed as a standalone Annex III category. Whether a particular deployment falls within another covered use requires examination of that deployment. Article 25 addresses responsibility along the value chain for high-risk AI systems. These distinctions focus the inquiry on which duties apply to the actual procurement system and what record connects those duties to the resulting decision.}
+
+\authorityclaim{CSDDD-SUBJECT}{\textbf{The CSDDD.} Directive (EU) 2024/1760 addresses corporate human-rights and environmental due diligence \cite{ref27}}. \authorityclaim{OMNIBUS-PROPOSAL}{The 2025 Omnibus proposal formed part of the same contemporaneous regulatory setting \cite{ref57}}. A legislative proposal and an enacted obligation are distinct stages. For this paper, the central distinction is the object of due diligence: an assessment of supply-chain impacts has to be connected to evidence about the AI-assisted decision through which an enterprise acted.
+
+\textbf{Assessment.} AI governance and supply-chain due diligence supply complementary starting points. The decision-provenance question arises at their interface: how the enterprise identifies the applicable duty and preserves evidence of data, recommendation, review, and authorization for the transaction being assessed.
+
+\subsection{United States: CFTC Oversight and Physical Commodity Transactions}\label{part:62}
+
+\textbf{Regulation Automated Trading (Reg AT).} \authorityclaim{REGAT-PROPOSAL}{The CFTC proposed this initiative in 2015--2016 \cite{ref28}}. \authorityclaim{REGAT-WITHDRAWAL}{The proposals were formally withdrawn in 2020 \cite{ref58}}. The withdrawn proposal remains a reference point for examining the design of automated-trading controls.
+
+\textbf{The 2024 CFTC staff advisory.} \authorityclaim{CFTC-AI}{The advisory reminds regulated entities that their existing obligations apply as they implement AI \cite{ref29}}. \authorityclaim{CFTC-SPOT}{The CFTC's comprehensive oversight of derivatives markets should be distinguished from its anti-fraud and anti-manipulation authority over relevant commodity sales in interstate commerce. Regulation 180.1 includes intentional or reckless conduct in that setting \cite{ref59}}. Physical spot transactions therefore cannot be treated as categorically outside every CFTC power. The issue for this paper is how applicable conduct duties connect to a sufficiently granular account of an AI-assisted procurement decision.
+
+\authorityclaim{AAA-SCOPE}{\textbf{The Algorithmic Accountability Act.} Reintroduced in 2025, it would require impact assessments for automated decision systems in consumer-facing contexts \cite{ref23}. A procurement decision considered solely as a corporate B2B transaction has a different object from those consumer-facing decisions.}
+
+\subsection{China: Algorithm Governance, Data Rules, and Grain Procurement}\label{part:66}
+
+China's algorithm and data-governance instruments address different activities and risks. Their application to grain procurement must be examined by reference to the regulated service, data category, and enterprise conduct.
+
+\authorityclaim{CAC-ALGORITHMS}{The Algorithm Recommendation Management Provisions concern the use of algorithmic recommendation technologies in internet information services \cite{ref24}}. \authorityclaim{FOOD-LAW}{The Food Security Law supplies a sectoral framework \cite{ref30}}, while the cited antitrust review discusses algorithm-related provisions and enforcement \cite{ref31}. \authorityclaim{DSL-CATEGORIES}{The Data Security Law establishes a classification-based approach \cite{ref32}}. \authorityclaim{CAC-CROSSBORDER}{The 2024 cross-border-data provisions further distinguish identified important data from qualifying international-trade data without personal information or important data \cite{ref60}}. The legal analysis therefore depends on the particular data and activity and on the conditions for identifying important data.
+
+China's import dependence makes procurement governance consequential. The European Parliament study describes COFCO's state-owned structure and food-security role \cite{ref1}. CAICT's governance review situates AI use within a broader policy discussion of development, safety, and institutional coordination \cite{ref33}. The procurement question is how an enterprise connects these broader objectives to evidence of particular purchasing decisions.
+
+\subsection{Brazil: Data Protection and Export-Side Procurement Governance}\label{part:70}
+
+Brazil is a major soybean exporter. The cited 2024/25 estimate places production above 169 million tons and exports above 108 million tons \cite{ref56}. Research on Brazilian farmers documents adoption of precision and digital agriculture \cite{ref45}. The exporter-side question is how evidence about downstream procurement decisions can be connected to actors and institutions along this trade relationship.
+
+\authorityclaim{LGPD-SCOPE}{Brazil's LGPD Article 20 addresses decisions based solely on automated processing of personal data that affect a data subject's interests \cite{ref47}. Its scope must be distinguished from a corporate commodity purchase considered only as a B2B transaction. The removal of an express human-review requirement raises a related oversight question within the provision's personal-data scope.} \authorityclaim{BRAZIL-BILL}{Brazil's Senate approved PL 2338/2023 in December 2024; at the manuscript's research cutoff, the bill was before the Chamber of Deputies \cite{ref46}}. The paper treats that proposal as part of the contemporaneous policy landscape.
+
+\authorityclaim{CADE-CONTEXT}{CADE applies general competition law to agricultural traders; the cited discussion of a joint sustainability platform provides context for the treatment of cooperation in this sector \cite{ref48}}. Brazil's trade relationship with China also makes cross-border procurement governance consequential \cite{ref56}. The evidence question is how the institutions on both sides can connect a disputed purchase to the information, model output, and authorization underlying it.
+
+\subsection{International: Multilateral Trade Governance and Decision Evidence}\label{part:74}
+
+The WTO's 2024 report on AI and trade and its World Trade Report 2025 examine AI's trade-related opportunities and policy questions \cite{ref34,ref15}. Within the original review, a dedicated grain-trade decision-accountability framework and a directly matching WTO dispute were not identified. The multilateral setting remains relevant because enterprise conduct can interact with member obligations, including the disciplines on state trading discussed in Section 4.3.
+
+\subsection{Asia-Pacific: AI Governance Principles and Guidance}\label{part:76}
+
+\authorityclaim{FEAT-SCOPE}{Singapore's FEAT principles concern financial-sector AI governance \cite{ref64}}. \authorityclaim{VERIFY-SCOPE}{AI Verify provides a general testing framework \cite{ref35}}. \authorityclaim{JAPAN-GUIDANCE}{Japan's AI Business Guidelines provide guidance for business operators \cite{ref63}}. \authorityclaim{ASEAN-GUIDANCE}{The ASEAN Guide on AI Governance and Ethics supplies a regional governance reference \cite{ref36}}. Their institutional form and scope differ from a binding, transaction-specific grain-trade evidence regime. The comparison concerns that dedicated interface at the original research cutoff.
+
+\subsection{Comparative Summary}\label{part:78}
+
+\Needspace{9\baselineskip}\par\medskip\noindent\textbf{Table 1: Multi-Jurisdictional Regulatory Gap Assessment}
+
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}P{0.12\linewidth}P{0.23\linewidth}P{0.29\linewidth}P{0.24\linewidth}@{}}
+\toprule
+\textbf{Setting} & \textbf{Principal instruments} & \textbf{Existing scope} & \textbf{Decision-evidence question} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Setting} & \textbf{Principal instruments} & \textbf{Existing scope} & \textbf{Decision-evidence question} \\
+\midrule\endhead
+EU & AI Act; CSDDD & Function-dependent AI duties; human-rights and environmental due diligence & Connect the applicable duty to the procurement record \\
+United States & CEA/CFTC; proposed Reg AT; Algorithmic Accountability Act proposal & Derivatives oversight plus relevant commodity-sale anti-fraud powers & Reconstruct the AI-assisted decision under the applicable conduct duty \\
+China & Algorithm provisions; AML; DSL; Food Security Law & Service-, conduct-, and data-category-dependent obligations & Identify the relevant service, data category, review, and authorization \\
+Brazil & LGPD Art. 20; PL 2338/2023; competition law & Personal-data automated decisions; pending AI proposal; competition duties & Link applicable duties to corporate procurement decisions \\
+WTO/FAO & Trade agreements and institutional reports & Member obligations, including covered state trading & Connect enterprise decision evidence to the relevant institutional inquiry \\
+Asia-Pacific & Singapore FEAT/AI Verify; Japan guidelines; ASEAN guide & Sectoral principles and governance guidance & Specify the grain-transaction evidence interface \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section{Risk Scenarios: When the Accountability Gap Becomes a Crisis}\label{part:82}
+
+The five scenarios below examine how decision-evidence questions arise under stressed conditions. They draw on procurement and supply-chain research and public industry descriptions \cite{ref8,ref10,ref3,ref4}. The transactions, numerical magnitudes, timing, and alleged failures are hypothetical analytical constructions. Country labels denote generic roles within each scenario; legal instruments are identified where relevant.
+
+\subsection{Scenario 1: The Grain Flash Crash}\label{part:84}
+
+\textbf{Description.} Five major grain trading firms, each deploying proprietary AI procurement systems, subscribe to overlapping satellite imagery and weather services. A combination of drought stress data from exporting Country A and revised precipitation models for exporting Country B causes all five AI systems to reach substantially similar conclusions within 72 hours: soybean yields across these exporting regions will fall significantly. Each system independently generates aggressive buy signals for benchmark soybean futures and physical contracts. Front-month soybean futures spike 14\% in three sessions. Corrected data the following week triggers an 11\% collapse in a single session.
+
+\textbf{Gap exposed.} Similar inputs can produce correlated action, while anticompetitive coordination raises questions about agreement, conduct, and attribution. Ezrachi and Stucke examine algorithmic collusion and possible responses \cite{ref37,ref53}; Calvano and coauthors demonstrate supracompetitive pricing in a controlled learning environment \cite{ref52}. A grain-market inquiry would need evidence distinguishing common information, independently generated recommendations, communication, and coordinated conduct. The scenario identifies the records needed for that distinction.
+
+\subsection{Scenario 2: A Gap in AI-Assisted Sanctions Screening}\label{part:87}
+
+\textbf{Description.} A grain trader in Country A uses AI to identify an attractive wheat purchase through an intermediary in Country B. The transaction has the jurisdictional nexus required for the sanctions rules considered here. The AI compliance module checks against OFAC's SDN list with no matches. Six months later, an enforcement investigation reveals that the intermediary was a front company 51\% owned by a holding structure ultimately controlled by a sanctioned entity in Country C through four jurisdictions and seven corporate layers.
+
+\textbf{Gap exposed.} \authorityclaim{OFAC-COMPONENTS}{OFAC's compliance framework makes risk assessment, internal controls, testing, and training relevant to compliance arrangements \cite{ref38}}. Applying sanctions rules requires the relevant jurisdictional nexus, ownership facts, and prohibited conduct to be established. The AI-specific evidence question is which ownership information and screening criteria were available, which checks ran, and who authorized the transaction after reviewing the result.
+
+\subsection{Scenario 3: State Enterprise AI Procurement Causes Market Distortion}\label{part:90}
+
+\textbf{Description.} State-owned grain enterprises in Country A, a major grain importer, deploy AI procurement systems that, based on global supply-demand models, aggressively lock in soybean purchases ahead of exporting Country B's harvest. This drives international soybean prices up 22\% in six weeks, imposing significant costs on other import-dependent countries. Country A is a WTO member, and the enterprises and transactions fall within the relevant state-trading disciplines.
+
+\textbf{Gap exposed.} \authorityclaim{GATT-STATE-TRADE}{GATT Article XVII supplies disciplines relevant to covered state trading enterprises, including non-discriminatory treatment and commercial considerations in purchases and sales \cite{ref61}. The WTO obligation is an obligation of the member under the applicable legal conditions.} The scenario asks how an AI-assisted purchasing strategy would be reconstructed and assessed through those existing disciplines, alongside the wider trade-policy context \cite{ref34}. The original review identified no directly matching AI-procurement dispute.
+
+\subsection{Scenario 4: Cross-Border Jurisdiction Conflict}\label{part:93}
+
+\textbf{Description.} An AI system on servers in Jurisdiction A, trained on satellite data from Jurisdiction B and futures-market data from Jurisdiction C, generates a corn purchase recommendation for a buyer in Jurisdiction D. The decision is reviewed in Jurisdiction A and executed through brokers in Jurisdiction E, affecting markets across jurisdictions.
+
+\textbf{Gap exposed.} Cross-border jurisdiction depends on the applicable legal basis, the actor, the conduct, and the relevant connections. Internet-jurisdiction scholarship supplies a framework for examining dispersed activity \cite{ref39}. Here the locations of computation, data, approval, brokerage, and effects differ. A decision record should make those connections examinable, while access to evidence remains subject to the applicable procedural and cross-border arrangements.
+
+\subsection{Scenario 5: AI Model Parameters as Data Export}\label{part:96}
+
+\textbf{Description.} A multinational grain trader's subsidiary in Country A collects domestic market data to train the parent company's global AI model in Country B. Country A's data regime distinguishes categories and places additional conditions on certain cross-border transfers. The subsidiary exports model parameter updates: gradient vectors, aggregated statistical features, and updated weights. The raw data never leaves Country A; only its mathematical distillation does.
+
+\textbf{Gap exposed.} \authorityclaim{DATA-TRANSFER}{Data-security obligations require analysis of what information is transferred and how the relevant categories apply \cite{ref32,ref60}}. The Chinese instruments discussed in Section 3.3 provide a concrete reference point. Research on extracting memorized training data illustrates why model-related transfers deserve technical examination \cite{ref40}. The scenario raises a classification and evidence question about the specific parameters, their information content, and the transfer conditions; different model updates may call for different assessments.
+
+\textbf{Common structure.} Each scenario connects an existing institutional question to a difficult decision-evidence chain: coordinated conduct, sanctions screening, state trading, jurisdiction, or data transfer. The framework asks what record makes that chain available for an accountable assessment.
+
+\section{Gap Analysis: The Four-Layer Accountability Void}\label{part:101}
+
+Section 2 introduced the four-layer framework. This section organizes the original review's findings, retaining its February 2026 cutoff. The tables concern the domain-specific articulation of AI decision accountability in grain trade; ordinary legal duties remain relevant to the transactions described.
+
+\subsection{Methodology}\label{part:103}
+
+The original review examined six jurisdictions (the EU, the US, China, Brazil, Singapore, and Japan) and the WTO/FAO institutional setting. Its stated sources included legislative and regulatory instruments, enforcement materials, judicial and arbitral databases (Westlaw, LexisNexis, GAFTA/FOSFA award digests, ICSID, and WTO reports), and literature searches in Web of Science, Scopus, and SSRN. Search terms combined AI, algorithms, or machine learning with commodity, grain, supply chain, accountability, or governance, using a 2017--2026 literature window. This edition retains that original research window.
+
+The original review reported 23 peer-reviewed academic works, 14 primary regulatory instruments, eight industry-led projects, and zero directly matching judicial or arbitral decisions on AI decision accountability in commodity trading. Its four analytical layers ask how relevant concepts are applied, what duties specify decision-level accountability, how they are enforced, and how disputes have been reasoned through. These counts describe the original review categories. The bibliography also includes contextual and technical sources.
+
+The reported zero-enforcement and zero-precedent findings concern publicly available records through February 2026. Confidential investigations and unpublished or sealed arbitral awards lie outside that public-record observation. The four-layer framework is an organizing heuristic: the dimensions interact, and existing duties can operate across more than one layer. Later developments belong to a separate time window.
+
+\Needspace{13\baselineskip}
+\subsection{Layer 1: The Definition Void}\label{part:107}
+
+\Needspace{9\baselineskip}\par\medskip\noindent\textbf{Table 2: Definition void and concept-application questions}
+
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}P{0.25\linewidth}P{0.29\linewidth}P{0.36\linewidth}@{}}
+\toprule
+\textbf{Concept} & \textbf{Application question} & \textbf{Evidence implication} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Concept} & \textbf{Application question} & \textbf{Evidence implication} \\
+\midrule\endhead
+Algorithmic herding and collusion & Common inputs, independent action, communication, and coordination & Retain inputs, recommendations, communications, and authorization \\
+AI trading recommendation & Role of the output and the actors using it & Connect model output to the corporate decision \\
+Model parameters as a data transfer & Information content and the applicable data category & Record the parameter update and transfer conditions \\
+AI-assisted spot procurement & Applicable duties for the actor and transaction & Reconstruct the decision under those duties \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\Needspace{13\baselineskip}
+\subsection{Layer 2: The Regulatory Void}\label{part:110}
+
+\Needspace{9\baselineskip}\par\medskip\noindent\textbf{Table 3: Applicable law and decision-evidence questions}
+
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}P{0.25\linewidth}P{0.29\linewidth}P{0.36\linewidth}@{}}
+\toprule
+\textbf{Domain} & \textbf{Relevant legal setting} & \textbf{Decision-evidence question} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Domain} & \textbf{Relevant legal setting} & \textbf{Decision-evidence question} \\
+\midrule\endhead
+Grain procurement & Market-conduct duties and applicable AI rules & Which record connects the recommendation to the authorized purchase? \\
+Sanctions screening & Applicable sanctions rules and OFAC compliance guidance & What ownership data, screening, review, and authorization were present? \\
+Cross-border jurisdiction & Applicable jurisdictional and procedural rules & Where did the relevant actors, conduct, and effects occur? \\
+National grain reserves & Food-security and enterprise-governance arrangements & How were the recommendation, review, and procurement authority connected? \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\Needspace{13\baselineskip}
+\subsection{Layer 3: The Enforcement Void}\label{part:113}
+
+\Needspace{9\baselineskip}\par\medskip\noindent\textbf{Table 4: Directly matching enforcement findings in the original review through February 2026}
+
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}P{0.25\linewidth}P{0.29\linewidth}P{0.36\linewidth}@{}}
+\toprule
+\textbf{Original review category} & \textbf{Setting} & \textbf{Directly matching public actions} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Original review category} & \textbf{Setting} & \textbf{Directly matching public actions} \\
+\midrule\endhead
+Algorithm-related anti-monopoly action in grain markets & China (SAMR) & Zero identified \\
+AI decision due diligence in agricultural supply chains & EU & Zero identified \\
+Ex-post audit of AI-assisted commodity trading decisions & Reviewed jurisdictions & Zero identified \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\Needspace{13\baselineskip}
+\subsection{Layer 4: The Precedent Void}\label{part:116}
+
+\Needspace{9\baselineskip}\par\medskip\noindent\textbf{Table 5: Directly matching judicial and arbitral findings in the original review through February 2026}
+
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}P{0.46\linewidth}P{0.46\linewidth}@{}}
+\toprule
+\textbf{Original review category} & \textbf{Directly matching public decisions} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Original review category} & \textbf{Directly matching public decisions} \\
+\midrule\endhead
+Civil liability for AI-related grain-trading losses & Zero identified \\
+AI screening failures in grain-trade sanctions compliance & Zero identified \\
+AI recommendation evidence in commodity arbitration & Zero published awards identified; arbitration guidance provides institutional context \cite{ref14} \\
+WTO dispute on an AI-mediated trade strategy & Zero identified \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{Cross-Dimensional Analysis}\label{part:119}
+
+At the original cutoff, the review identified a simultaneous gap in the grain-trade-specific articulation of definition, regulation, enforcement, and precedent. Table 6 compares the principal evidentiary objects of adjacent domains, clarifying the connections required by the grain decision chain.
+
+\Needspace{15\baselineskip}\par\medskip\noindent\textbf{Table 6: Adjacent evidentiary objects and the grain decision chain}
+
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}P{0.25\linewidth}P{0.29\linewidth}P{0.36\linewidth}@{}}
+\toprule
+\textbf{Adjacent domain} & \textbf{Principal evidentiary object} & \textbf{Connection needed for grain decisions} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Adjacent domain} & \textbf{Principal evidentiary object} & \textbf{Connection needed for grain decisions} \\
+\midrule\endhead
+Financial algorithmic trading & Orders, execution, and market conduct & Link the market action to procurement authority and review \\
+Consumer-facing AI & The affected individual's decision and treatment & Extend the account to corporate counterparties and cross-border transactions \\
+Commodity supply-chain AI & The procurement decision chain & Connect data, model output, human review, compliance, and execution \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\par\medskip\noindent\textbf{Comparison scope: evidentiary objects and their required connections.}
+
+The institutional difficulty is fragmentation across objects of regulation. Financial-market oversight, AI governance, competition law, trade disciplines, and data rules each address part of the transaction. Decision provenance provides a common evidentiary object through which the enterprise's conduct can be examined across those interfaces.
+
+\section{Existing Approaches and the Decision-Provenance Requirement}\label{part:126}
+
+When an AI-assisted procurement decision becomes disputed, the practical question is what happened and how that account can be assessed. Existing tools contribute different parts of the answer. Their integration must be evaluated against the complete decision sequence and the needs of the relevant forum.
+
+\subsection{Existing Tools and Their Scope}\label{part:128}
+
+\textbf{Enterprise audit logs} can supply valuable records of activity. Their evidentiary weight depends on such matters as coverage, integrity, custody, access, and the process through which the records are assessed. Tamper-evident storage addresses alteration after capture; a record of the inputs, recommendation, review, compliance checks, and authorization is a further design requirement. The grain-trade problem is therefore to specify both the events to capture and the conditions under which an accountable forum can rely on them.
+
+\textbf{Blockchain provenance} supplies techniques for linking and sharing records \cite{ref17,ref20}. Product tracing and AI-event logging provide relevant components. For grain procurement, the assessment also needs the connection to human review, compliance screening, and execution authority. That additional scope is the basis for evaluating an implementation against the paper's decision-provenance requirement.
+
+\textbf{Explainable AI} supplies information about a model's output \cite{ref18,ref19}. The enterprise also needs a record of which explanation was available to the reviewer, when it was reviewed, and how the recommendation entered the executed decision. Model explanation and organizational evidence thus play complementary roles.
+
+\authorityclaim{ISO-MANAGEMENT}{\textbf{ISO/IEC 42001} supplies an organizational AI-management-system framework \cite{ref41}}. Policies, roles, and risk-management processes provide a setting in which transaction records can be governed. The procurement inquiry also needs the particular record of the decision under examination: the recommendation, the review, and the authorization at the relevant time.
+
+\textbf{EU AI Act logging.} \authorityclaim{EU-LOGGING}{Article 12 specifies automatic event logging for high-risk AI systems \cite{ref22}}. As Section 3.1 explains, application depends on the actual system's classification and function. For the grain-trade decision chain, relevant further questions concern linkage with organizational approval, preservation of commercial confidentiality, and the procedural requirements of the forum receiving the evidence.
+
+\subsection{The Structural Mismatch}\label{part:134}
+
+The integrated requirement is a traceable connection from data and model output through human review and compliance screening to execution authorization. Technical integrity, organizational responsibility, access, and evidentiary use must be specified together for the transaction and forum. This formulation permits existing tools to be assessed against a common grain-trade use case.
+
+Cryptographic signatures offer a component for authenticating records \cite{ref42}, while NIST's February 2026 AI Agent Standards Initiative identifies a contemporaneous standards agenda \cite{ref43}. The paper's contribution is the domain-specific account of what a decision record must connect. Technical implementations and institutional procedures can be developed and evaluated against that account.
+
+\section{Conclusion and Research Agenda}\label{part:138}
+
+\subsection{Summary of Contributions}\label{part:139}
+
+This paper makes three principal contributions:
+
+\textbf{1. Problem identification.} The paper distinguishes product provenance from decision provenance in global grain trade. Five hypothetical scenarios make the questions about data, recommendations, approval, and execution concrete.
+
+\textbf{2. Four-layer mapping.} The framework organizes the original February 2026 review across definition, regulation, enforcement, and precedent. It identifies a domain-specific accountability void while keeping existing legal duties within the analysis.
+
+\textbf{3. An integrated evidence requirement.} The comparison of audit logs, blockchain provenance, explanation methods, management systems, and regulatory logging specifies the connections needed for an account of a grain-trade decision.
+
+\subsection{Implications}\label{part:144}
+
+\textbf{For enterprises:} Greater reliance on AI makes the ability to account for decisions consequential when conduct is challenged. Institutional investors also use proxy votes to press boards on AI oversight. In the cited Morningstar Sustainalytics sample, average adjusted support from independent shareholders was 30 percent for 15 AI-related resolutions, compared with 16 percent for 400 environmental and social resolutions in the 2024 proxy year \cite{ref44}. Demonstrable decision accountability may therefore matter for governance assessment and insurance pricing.
+
+\textbf{For regulators:} The framework offers a transaction-level object for examining the interaction of existing duties. Interpretive guidance, more specific recording expectations, and coordination between institutions are possible avenues for connecting those duties to usable evidence.
+
+\textbf{For international institutions:} AI-assisted procurement connects enterprise decisions with wider trade relationships. The relevant task is to examine how decision evidence can support the applicable institutional inquiry, including member obligations concerning covered state trading enterprises.
+
+\textbf{For the research community:} The seven questions below connect AI governance, supply chain management, international trade law, and corporate compliance around the evidence needed to assess a procurement decision.
+
+\subsection{Research Agenda}\label{part:149}
+
+\textbf{RQ1:} What minimum decision record connects AI inputs and outputs to review and authorization, while satisfying the integrity and evidentiary requirements of the relevant forums?
+
+\textbf{RQ2:} How should legal systems distinguish between “algorithmic herding” and “collusion” in commodity markets where AI systems process similar data?
+
+\textbf{RQ3:} What standard of human-in-the-loop oversight should be required for AI-assisted commodity trading, and how should “nominal” vs. “substantive” oversight be measured?
+
+\textbf{RQ4:} Under what conditions should AI model parameters be classified as “data export” under data sovereignty regimes?
+
+\textbf{RQ5:} How should cross-border jurisdiction be determined for AI decisions generated in one country, based on data from multiple countries, affecting markets in yet other countries?
+
+\textbf{RQ6:} What role should independent third-party verification mechanisms play in enterprise AI compliance architecture, and what institutional forms might such mechanisms take?
+
+\textbf{RQ7:} How can cryptographic provenance protocols preserve competitive confidentiality while enabling regulatory verification?
+
+These questions intersect with a broader global conversation about AI ethics and governance \cite{ref55}, and with emerging frameworks for understanding AI systems as behavioural agents requiring empirical study \cite{ref54}. The commodity supply chain context adds specificity and urgency to these otherwise general concerns.
+
+\subsection{Closing Remarks}\label{part:158}
+
+The original March 2026 manuscript was written at a particular institutional moment. Its forward-looking discussion used the EU AI Act timetable then available and NIST's February 2026 AI Agent Standards Initiative \cite{ref22,ref43}. The analysis asks what decision-accountability arrangements enterprises and institutions can establish before a disputed AI-assisted grain transaction requires them.
+
+Returning to the hypothetical soybean purchase, a connected record could identify the inputs and recommendation, the material available to the trader, the compliance checks, and the authorization to execute. That record would give the \$47 million question a more specific evidentiary foundation. Assigning responsibility would then remain a task for the relevant organizational or legal process.
+
+The paper's lasting question is who must be able to give an account when AI contributes to a consequential grain-trade decision, and what evidence makes that account assessable. Its dated institutional mapping and five scenarios provide a starting point for that work.
+
+\medskip
+\interlinepenalty=10000
+\bibliographystyle{unsrtnat}
+
+\bibliography{references}
+
+\end{document}
